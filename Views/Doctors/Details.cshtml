@@ -1,0 +1,55 @@
+@model NguyenMinhHai.Models.Doctor
+@{
+    ViewData["Title"] = "Chi tiết Bác sĩ";
+}
+
+<h1>Chi tiết Bác sĩ</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DoctorId)</dt>
+        <dd class="col-sm-9">@Model.DoctorId</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Name)</dt>
+        <dd class="col-sm-9">@Model.Name</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Specialty)</dt>
+        <dd class="col-sm-9">@Model.Specialty</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Experience)</dt>
+        <dd class="col-sm-9">@Model.Experience</dd>
+    </dl>
+</div>
+
+<h4>Danh sách bệnh nhân phụ trách</h4>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Mã BN</th>
+            <th>Họ và tên</th>
+            <th>Số điện thoại</th>
+            <th>Địa chỉ</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var patient in Model.Patients)
+        {
+            <tr>
+                <td>@patient.PatientId</td>
+                <td>@patient.Name</td>
+                <td>@patient.Phone</td>
+                <td>@patient.Address</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Edit" asp-route-id="@Model.DoctorId">Sửa</a>
+        <span> | </span>
+    }
+    <a asp-action="Index">Quay lại danh sách</a>
+</div>

@@ -1,0 +1,59 @@
+@model IEnumerable<NguyenMinhHai.Models.Doctor>
+@{
+    ViewData["Title"] = "Danh sách Bác sĩ";
+    var searchString = ViewBag.SearchString as string;
+}
+
+<h1>Danh sách Bác sĩ</h1>
+
+@if (User.IsInRole("Admin"))
+{
+    <p>
+        <a asp-action="Create" class="btn btn-primary">Thêm mới</a>
+    </p>
+}
+
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input type="text" name="searchString" value="@searchString" class="form-control" placeholder="Tìm theo tên bác sĩ..." />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+        <a asp-action="Index" class="btn btn-secondary">Tất cả</a>
+    </div>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.DoctorId)</th>
+            <th>@Html.DisplayNameFor(model => model.Name)</th>
+            <th>@Html.DisplayNameFor(model => model.Specialty)</th>
+            <th>@Html.DisplayNameFor(model => model.Experience)</th>
+            <th>Số bệnh nhân</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.DoctorId</td>
+                <td>@item.Name</td>
+                <td>@item.Specialty</td>
+                <td>@item.Experience</td>
+                <td>@item.Patients.Count</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.DoctorId">Chi tiết</a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <span> | </span>
+                        <a asp-action="Edit" asp-route-id="@item.DoctorId">Sửa</a>
+                        <span> | </span>
+                        <a asp-action="Delete" asp-route-id="@item.DoctorId">Xóa</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

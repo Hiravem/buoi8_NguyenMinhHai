@@ -1,0 +1,54 @@
+﻿@model NguyenMinhHai.Models.DoctorPatientViewModel
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<h1>Quản lý Bệnh viện (Bác sĩ &amp; Bệnh nhân)</h1>
+
+<p>
+    Tổng số bác sĩ: <strong>@Model.TotalDoctors</strong> |
+    Tổng số bệnh nhân: <strong>@Model.TotalPatients</strong>
+</p>
+
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input type="text" name="searchString" value="@Model.SearchKeyword" class="form-control" placeholder="Tìm theo tên..." />
+    </div>
+    <div class="col-auto">
+        <select name="doctorId" asp-items="ViewBag.Doctors" class="form-select">
+            <option value="">-- Tất cả bác sĩ --</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+        <a asp-action="Index" class="btn btn-secondary">Tất cả</a>
+    </div>
+</form>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Mã BN</th>
+            <th>Tên bệnh nhân</th>
+            <th>Số điện thoại</th>
+            <th>Địa chỉ</th>
+            <th>Bác sĩ phụ trách</th>
+            <th>Chuyên khoa</th>
+            <th>Kinh nghiệm (năm)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Records)
+        {
+            <tr>
+                <td>@item.PatientId</td>
+                <td>@item.PatientName</td>
+                <td>@item.Phone</td>
+                <td>@item.Address</td>
+                <td>@item.DoctorName</td>
+                <td>@item.Specialty</td>
+                <td>@item.Experience</td>
+            </tr>
+        }
+    </tbody>
+</table>

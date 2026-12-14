@@ -1,0 +1,26 @@
+## Build output
+bin/
+obj/
+.vs/
+
+## User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Local configuration and secrets
+appsettings.*.json
+!appsettings.json
+secrets.json
+
+## Local databases
+*.db
+*.db-shm
+*.db-wal
+
+## IDE and OS files
+.vscode/.ropeproject/
+.vscode/*.code-workspace
+.DS_Store
+Thumbs.db

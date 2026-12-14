@@ -1,0 +1,43 @@
+@model NguyenMinhHai.Models.Doctor
+@{
+    ViewData["Title"] = "Xóa Bác sĩ";
+}
+
+<h1>Xóa Bác sĩ</h1>
+
+<h3>Bạn có chắc chắn muốn xóa bản ghi này?</h3>
+
+@if (Model.Patients.Any())
+{
+    <div class="alert alert-warning" role="alert">
+        <strong>Cảnh báo:</strong> Bác sĩ <strong>@Model.Name</strong> hiện đang phụ trách <strong>@Model.Patients.Count bệnh nhân</strong>
+        (@string.Join(", ", Model.Patients.Select(p => p.Name))).
+        Nếu xóa bác sĩ này, toàn bộ các bệnh nhân liên quan cũng sẽ bị xóa khỏi danh sách!
+    </div>
+}
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DoctorId)</dt>
+        <dd class="col-sm-9">@Model.DoctorId</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Name)</dt>
+        <dd class="col-sm-9">@Model.Name</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Specialty)</dt>
+        <dd class="col-sm-9">@Model.Specialty</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Experience)</dt>
+        <dd class="col-sm-9">@Model.Experience</dd>
+
+        <dt class="col-sm-3">Số bệnh nhân phụ trách</dt>
+        <dd class="col-sm-9">@Model.Patients.Count</dd>
+    </dl>
+
+    <form asp-action="Delete" method="post" onsubmit="@(Model.Patients.Any() ? $"return confirm('Cảnh báo: Bác sĩ này đang có {Model.Patients.Count} bệnh nhân. Bạn vẫn muốn xóa bác sĩ và các bệnh nhân liên quan?');" : "return true;")">
+        <input type="hidden" asp-for="DoctorId" />
+        <input type="submit" value="Xóa" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+    </form>
+</div>
